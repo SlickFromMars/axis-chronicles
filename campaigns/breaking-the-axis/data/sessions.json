@@ -25,5 +25,14 @@
         "team": "shared",
         "chapter": 4,
         "title": "Breaking the Axis, Chapter 4 - Wind of Change"
+    },
+    {
+        "id": "t1c6",
+        "date": "2026-12-13",
+        "time": "19:00",
+        "duration": 180,
+        "team": "one",
+        "chapter": 6,
+        "title": "Team 1, Chapter 6 - Magic in You"
     }
 ]
