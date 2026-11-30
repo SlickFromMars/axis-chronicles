@@ -244,37 +244,6 @@
         ]
     },
     {
-        "id": "jorovindr",
-        "title": "The Kensei's Chance",
-        "team": "two",
-        "type": "companion",
-        "status": "active",
-        "updateVersion": 3,
-        "description": "Jorovindr travels the continent in search of purpose... and rocks.",
-        "objectives": [
-            {
-                "text": "Find the stone giants and rescue them from the Highlands.",
-                "completed": false
-            },
-            {
-                "text": "Find a use for the mysterious stone from the festival.",
-                "completed": true
-            }
-        ],
-        "characters": [
-            "jorovindr"
-        ],
-        "locations": [
-            "high-camorant"
-        ],
-        "developments": [
-            {
-                "session": "Breaking the Axis, Chapter 2 - The Unforgiven",
-                "text": "Jorovindr purchased an amethyst while exploring a satin cave. Meanwhile, the mysterious stone from the festival has been discovered to have the power to grow once more, returning to its former size and potentially offering a devastating new use as a crushing weapon."
-            }
-        ]
-    },
-    {
         "id": "maria",
         "title": "The Warden's Stranding",
         "team": "two",
@@ -406,6 +375,37 @@
             {
                 "session": "Team 2, Chapter 4 - Holocene",
                 "text": "Glim has split from the party to discover her origins in Homeward Reach."
+            }
+        ]
+    },
+    {
+        "id": "jorovindr",
+        "title": "The Kensei's Chance",
+        "team": "two",
+        "type": "side",
+        "status": "active",
+        "updateVersion": 4,
+        "description": "Your companion, Jorovindr, seeks to free his family from the Highlands and discover his purpose.",
+        "objectives": [
+            {
+                "text": "Find the stone giants and rescue them from the Highlands.",
+                "completed": false
+            },
+            {
+                "text": "Find a use for the mysterious stone from the festival.",
+                "completed": true
+            }
+        ],
+        "characters": [
+            "jorovindr"
+        ],
+        "locations": [
+            "high-camorant"
+        ],
+        "developments": [
+            {
+                "session": "Breaking the Axis, Chapter 2 - The Unforgiven",
+                "text": "Jorovindr purchased an amethyst while exploring a satin cave. Meanwhile, the mysterious stone from the festival has been discovered to have the power to grow once more, returning to its former size and potentially offering a devastating new use as a crushing weapon."
             }
         ]
     }
