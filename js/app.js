@@ -173,6 +173,14 @@ function navigateTo(
 
     } else if (
         page ===
+        "timeline"
+    ) {
+
+        showTimeline();
+
+
+    } else if (
+        page ===
         "map"
     ) {
 

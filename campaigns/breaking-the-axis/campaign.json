@@ -34,6 +34,12 @@
             "icon": "□"
         },
         {
+            "id": "timeline",
+            "enabled": true,
+            "label": "Timeline",
+            "icon": "⧖"
+        },
+        {
             "id": "music",
             "enabled": true,
             "label": "Music",
@@ -77,7 +83,8 @@
         "sessions": "data/sessions.json",
         "music": "data/music.json",
         "calendar": "data/sessions.ics",
-        "superlatives": "data/superlatives.json"
+        "superlatives": "data/superlatives.json",
+        "timeline": "data/timeline.json"
     },
     "assets": {
         "map": "assets/map/caelora.webp",
@@ -141,6 +148,11 @@
             "eyebrow": "SESSION SCHEDULE",
             "description": "Keep track of the journeys, encounters, and sessions ahead."
         },
+        "timeline": {
+            "eyebrow": "THE HISTORY OF CAELORA",
+            "title": "Timeline",
+            "description": "The triumphs, turning points, and births that shaped the world of Caelora."
+        },
         "music": {
             "eyebrow": "THE SOUND OF CAELORA"
         }
@@ -203,10 +215,15 @@
     "map": {
         "coordinatePickerEnabled": true
     },
+    "timeline": {
+        "yearPrefix": "",
+        "yearSuffix": "AO",
+        "currentYear": 430,
+        "showBirths": true
+    },
     "birthdays": {
         "enabled": true,
         "label": "Birthday",
-        "icon": "✦",
-        "showAge": false
+        "icon": "✦"
     }
 }

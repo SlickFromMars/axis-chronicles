@@ -167,7 +167,6 @@
     "birthdays": {
         "enabled": true,
         "label": "Birthday",
-        "icon": "✦",
-        "showAge": false
+        "icon": "✦"
     }
 }

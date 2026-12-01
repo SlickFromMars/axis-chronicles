@@ -2219,6 +2219,21 @@ function openCharacterProfile(
             : "Birthday";
 
 
+    /*
+        Births with a fictional year also live on the Timeline page.
+        The profile only ever shows the month and day; this button
+        jumps to the full date there.
+    */
+
+    const timelineEventId =
+        typeof getCharacterTimelineEventId ===
+            "function"
+            ? getCharacterTimelineEventId(
+                character
+            )
+            : null;
+
+
     const birthdayRow =
         birthdayText
             ? `
@@ -2240,6 +2255,20 @@ function openCharacterProfile(
                 birthdayText
             )}
                     </strong>
+
+                    ${timelineEventId
+                ? `
+                        <button
+                            type="button"
+                            class="character-profile-timeline-link"
+                            data-character-timeline-id="${escapeHTML(
+                    timelineEventId
+                )}"
+                        >
+                            View on timeline
+                        </button>
+                    `
+                : ""}
 
                 </div>
             `
@@ -2515,6 +2544,38 @@ function openCharacterProfile(
 
                             renderQuestDetail(
                                 quest
+                            );
+                        }
+                    }
+                );
+            }
+        );
+
+
+    overlay
+        .querySelectorAll(
+            "[data-character-timeline-id]"
+        )
+        .forEach(
+            button => {
+
+                button.addEventListener(
+                    "click",
+                    () => {
+
+                        const eventId =
+                            button.dataset
+                                .characterTimelineId;
+
+                        closeCharacterProfile();
+
+                        if (
+                            typeof openTimelineEvent ===
+                            "function"
+                        ) {
+
+                            openTimelineEvent(
+                                eventId
                             );
                         }
                     }

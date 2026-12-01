@@ -1,0 +1,71 @@
+[
+    {
+        "id": "first-light-mx3z8aly",
+        "title": "First Light",
+        "year": 0,
+        "month": 12,
+        "day": 14,
+        "category": "history",
+        "importance": "major",
+        "summary": "The beginning of time, marked by a catastrophic snowstorm.",
+        "description": "Nobody quite remembers what happened before the First Light. For the very, very few that are old enough to have lived through it, they remember the snowstorm, and only bits and pieces of what came before. It is said that this is when the glaciers formed.",
+        "quests": [
+            "the-edge"
+        ]
+    },
+    {
+        "id": "the-vjernost-massacre-mx3zwx2q",
+        "title": "The Vjernost Massacre",
+        "year": 262,
+        "month": 12,
+        "day": 22,
+        "category": "conflict",
+        "summary": "The Order of Truespawn kicks off their conquest by pillaging Vjernost.",
+        "description": "Vjernost was ravaged by the Order of Truespawn in the first major attack since their formation a few decades prior. What was once a peaceful mining colony was demolished via a brutal scorched earth policy, and now serves as a stronghold within enemy territory for the genocidal elvish cult.",
+        "characters": [
+            "balthrum"
+        ],
+        "locations": [
+            "vjernost"
+        ],
+        "quests": [
+            "act-1"
+        ]
+    },
+    {
+        "id": "death-of-the-figure-mx403jwy",
+        "title": "Death of The Figure",
+        "year": 265,
+        "month": 9,
+        "day": 19,
+        "category": "history",
+        "summary": "The Figure was vanquished in a failed attempt to overthrow Var'kennan.",
+        "description": "The Figure, in its mortal form, attempted to storm Var'kennan's domain and assassinate him in hopes of taking advantage of the power vacuum to reign over Caelora. It perished in combat, and a group of its devotees formed a new Thieves' Guild to commune with its spirit and sow their own unique form of order across the island.",
+        "characters": [
+            "figure"
+        ],
+        "quests": [
+            "mari"
+        ]
+    },
+    {
+        "id": "the-burning-of-church-of-ori-saron-mx40sxg0",
+        "title": "The Ori'saron Fire",
+        "year": 412,
+        "month": 4,
+        "day": 15,
+        "category": "history",
+        "summary": "A mass casualty tragedy when a massive church in Kjerne caught on fire in the night.",
+        "description": "In a freak accident, The Ori'saron Church and Monestary in Kjerne was burnt to the ground. Very few of its residents were able to escape, due to its positioning on one of the higher platforms in the tiers of Kjerne. The site now serves as a monument and prayer ground for the life god's devotees.",
+        "characters": [
+            "caedes",
+            "varsaron"
+        ],
+        "locations": [
+            "kjerne"
+        ],
+        "quests": [
+            "caedes"
+        ]
+    }
+]

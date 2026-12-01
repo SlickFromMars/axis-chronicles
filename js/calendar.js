@@ -64,12 +64,16 @@ function getCalendarCampaignId() {
 
         "label":    Text shown on a birthday ("Birthday").
         "icon":     Symbol used when a character has no portrait.
-        "showAge":  Show "Turns 27" when the birthday includes a year.
 
     Characters store a birthday in data/characters.json:
 
         "birthday": "03-14"          (repeats every year)
-        "birthday": "1998-03-14"     (same, and allows an age)
+        "birthday": "1247-03-14"     (same, plus a FICTIONAL birth year)
+
+    The Calendar page is the real calendar, so it only ever shows
+    the month and day. A year is a year in the campaign's own world:
+    it is never displayed here (no years, no ages) and is used only
+    by the Timeline page, where the birth appears as an event.
 
     Birthdays repeat every year on the calendar. A February 29
     birthday is shown on February 28 in years without a leap day.
@@ -78,8 +82,7 @@ function getCalendarCampaignId() {
 const DEFAULT_BIRTHDAY_CONFIG = {
     enabled: false,
     label: "Birthday",
-    icon: "✦",
-    showAge: true
+    icon: "✦"
 };
 
 /* Parsed birthdays for the active campaign. */
@@ -121,8 +124,14 @@ function isCalendarLeapYear(year) {
 
 /*
     Accepts "MM-DD" or "YYYY-MM-DD".
-    Returns { month, day, year } (year may be null) or null
-    if the value is not a real calendar date.
+
+    The year is a FICTIONAL year from the campaign world, so it can be
+    any whole number (including 0 or a negative year, e.g. "-120-03-14")
+    and is never checked against the real calendar. February 29 is
+    therefore always accepted.
+
+    Returns { month, day, year } (year may be null) or null if the
+    value is not a usable date.
 */
 
 function parseBirthday(value) {
@@ -135,7 +144,7 @@ function parseBirthday(value) {
         value
             .trim()
             .match(
-                /^(?:(\d{4})-)?(\d{1,2})-(\d{1,2})$/
+                /^(?:(-?\d{1,6})-)?(\d{1,2})-(\d{1,2})$/
             );
 
     if (!match) {
@@ -143,7 +152,7 @@ function parseBirthday(value) {
     }
 
     const year =
-        match[1]
+        match[1] !== undefined
             ? Number(match[1])
             : null;
 
@@ -154,10 +163,7 @@ function parseBirthday(value) {
         return null;
     }
 
-    /*
-        February allows 29 so a leap-day birthday is valid
-        even when no year is given.
-    */
+    /* 2000 is a leap year, so Feb 29 is allowed. */
 
     const daysInThisMonth =
         new Date(2000, month, 0).getDate();
@@ -166,23 +172,15 @@ function parseBirthday(value) {
         return null;
     }
 
-    if (
-        year !== null &&
-        month === 2 &&
-        day === 29 &&
-        !isCalendarLeapYear(year)
-    ) {
-        return null;
-    }
-
     return { month, day, year };
 }
 
 
 /*
-    Text for a character's profile card, e.g. "March 14" or
-    "March 14, 1998". Returns null when birthdays are off or the
-    character has no valid birthday.
+    Text for a character's profile card, e.g. "March 14". The year is
+    deliberately left out: it belongs to the campaign's fictional
+    timeline, not the real calendar. Returns null when birthdays are
+    off or the character has no valid birthday.
 */
 
 function getCharacterBirthdayText(character) {
@@ -212,9 +210,7 @@ function getCharacterBirthdayText(character) {
                 { month: "long", day: "numeric" }
             );
 
-    return parsed.year !== null
-        ? `${text}, ${parsed.year}`
-        : text;
+    return text;
 }
 
 
@@ -243,7 +239,7 @@ function buildBirthdayList(characters) {
         if (!parsed) {
 
             console.warn(
-                `Ignoring invalid birthday "${character.birthday}" for ${character.name || character.id}. Use MM-DD or YYYY-MM-DD.`
+                `Ignoring invalid birthday "${character.birthday}" for ${character.name || character.id}. Use MM-DD or YYYY-MM-DD (the year is a fictional timeline year).`
             );
 
             return;
@@ -383,20 +379,6 @@ function countBirthdaysInMonth(
 }
 
 
-/* Age turned in the given year, or null if it shouldn't be shown. */
-
-function getBirthdayAge(entry, year) {
-
-    return (
-        getBirthdayConfig().showAge !== false &&
-        entry.year !== null &&
-        year - entry.year > 0
-    )
-        ? year - entry.year
-        : null;
-}
-
-
 /*
     "Birthdays this month" panel shown under the calendar grid.
     Lists the displayed month's birthdays in date order. Clicking
@@ -456,9 +438,6 @@ function renderBirthdaysThisMonth(
                             ? "today"
                             : "upcoming";
 
-                const age =
-                    getBirthdayAge(entry, year);
-
                 const portraitPath =
                     typeof characterPortraits !==
                         "undefined"
@@ -500,10 +479,7 @@ function renderBirthdaysThisMonth(
                                 ${status === "today"
                         ? "Today · "
                         : ""
-                    }${escapeHTML(dateLabel)}${age !== null
-                        ? ` · Turns ${age}`
-                        : ""
-                    }
+                    }${escapeHTML(dateLabel)}
                             </span>
 
                         </button>
@@ -542,9 +518,6 @@ function renderCalendarBirthday(
     const character = entry.character;
     const name = character.name || "Unknown";
 
-    const age =
-        getBirthdayAge(entry, year);
-
     const status =
         dateString < todayString
             ? "completed"
@@ -570,14 +543,10 @@ function renderCalendarBirthday(
             : escapeHTML(config.icon);
 
     const label =
-        age !== null
-            ? `Turns ${age}`
-            : String(config.label);
+        String(config.label);
 
     const accessibleLabel =
-        age !== null
-            ? `${name}'s ${config.label}, turns ${age}`
-            : `${name}'s ${config.label}`;
+        `${name}'s ${config.label}`;
 
     return `
         <button

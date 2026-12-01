@@ -10,6 +10,7 @@ Copy this entire `_template` folder into a new folder under `campaigns/` and ren
 - `data/quests.json`: sample main and side quests, including objectives, character/location references, and developments.
 - `data/locations.json`: sample region, settlement, and landmark with map coordinates and a region reference. Coordinates are percentages from 0 to 100. The settlement demonstrates every optional detail field (see **Location fields** below).
 - `data/sessions.json`: sample scheduled session. Replace or remove it before publishing.
+- `data/timeline.json`: sample timeline events with fictional years (see **Timeline** below). The Timeline tab is switched off in the template; turn it on in `campaign.json`.
 - `data/music.json`: sample music page and playlist sections. Replace the placeholder playlist URLs.
 - `assets/characters/portrait-manifest.json`: maps character IDs to portrait filenames. Add matching image files in this folder, or remove sample entries until portraits exist.
 
@@ -61,7 +62,7 @@ Then add a `birthday` to any character in `data/characters.json`:
 
 ```json
 { "id": "sample-hero", "name": "Sample Hero", "birthday": "03-14" }
-{ "id": "sample-npc", "name": "Sample NPC", "birthday": "1998-09-02" }
+{ "id": "sample-npc", "name": "Sample NPC", "birthday": "1196-09-02" }
 ```
 
 | Setting | Where | Meaning |
@@ -69,7 +70,77 @@ Then add a `birthday` to any character in `data/characters.json`:
 | `enabled` | `birthdays` in `campaign.json` | `true` to show birthdays on the calendar. Defaults to `false`; with it off, `birthday` values are ignored. |
 | `label` | `birthdays` in `campaign.json` | Text shown on a birthday. Defaults to `"Birthday"`. |
 | `icon` | `birthdays` in `campaign.json` | Symbol shown for characters without a portrait. Defaults to `"✦"`. |
-| `showAge` | `birthdays` in `campaign.json` | When a birthday includes a year, show "Turns 27". Defaults to `true`; set `false` to hide ages. |
-| `birthday` | each character | `"MM-DD"` (repeats every year) or `"YYYY-MM-DD"` (same, and enables the age). Leave it out for characters with no birthday. |
+| `birthday` | each character | `"MM-DD"` (repeats every year) or `"YYYY-MM-DD"` with a **fictional** birth year from your world, such as `"1196-09-02"`. Leave it out for characters with no birthday. |
 
-Birthdays use the real calendar shown on the Calendar page. A February 29 birthday is shown on February 28 in years without a leap day. Invalid values are skipped (and reported by `scripts/validate-json.py`).
+The Calendar page is the real calendar, so it only ever shows a birthday's month and day. A year in `birthday` belongs to your campaign's world: it is never shown on the Calendar or in the profile card, and no ages are calculated there. Instead, the year places the character's birth on the **Timeline** page (see below). The year can be any whole number, including `0` or a negative number (`"-120-03-14"`). A February 29 birthday is shown on February 28 in real-calendar years without a leap day. Invalid values are skipped (and reported by `scripts/validate-json.py`).
+
+The older `showAge` setting is gone; remove it from `birthdays` if you still have it (it is ignored).
+
+## Timeline
+
+The Timeline page is a chronological record of your world using its own fictional years. It is **optional**: add the tab to `tabs` in `campaign.json` and point `data.timeline` at your events file.
+
+```json
+{ "id": "timeline", "enabled": true, "label": "Timeline", "icon": "⧖" }
+```
+
+```json
+"data": { "timeline": "data/timeline.json" }
+```
+
+`data/timeline.json` is a list of events:
+
+```json
+[
+    {
+        "id": "the-long-war",
+        "title": "The Long War",
+        "year": 1120,
+        "month": 3,
+        "day": 9,
+        "endYear": 1134,
+        "category": "conflict",
+        "importance": "major",
+        "summary": "One line shown on the card.",
+        "description": "Longer text shown when the card is opened.\n\nBlank lines start a new paragraph.",
+        "characters": ["sample-hero"],
+        "locations": ["sample-town"],
+        "quests": ["sample-main-quest"]
+    }
+]
+```
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Unique ID. Required if you want to link to the event or edit it later. |
+| `title`, `year` | Required. `year` is a whole number and may be `0` or negative. |
+| `month`, `day` | Optional. `month` is `1`-`12` (or the number of months you define). `day` needs a `month`. |
+| `endYear`, `endMonth`, `endDay` | Optional. Makes the event span a period. |
+| `category` | One of the category IDs below. Defaults to `history`. |
+| `importance` | `"major"` gives the event a larger marker. Anything else is normal. |
+| `summary`, `description` | Short card text and longer expanded text. |
+| `characters`, `locations`, `quests` | IDs from the matching data files. They show as clickable links on the event. |
+
+Optional `timeline` settings in `campaign.json`:
+
+| Setting | Meaning |
+| --- | --- |
+| `yearPrefix`, `yearSuffix` | Text around every year, e.g. `"yearSuffix": "AE"` shows `1220 AE`. |
+| `currentYear` | The present year in your world. Adds a "present day" marker, and shows a character's age on their birth event. `null` turns both off. |
+| `showBirths` | `true` (default) adds a birth event for every character whose `birthday` includes a year. Set `false` to hide them. |
+| `spacing` | `"time"` (default) spaces events by how much time passed between them, including month and day. Very long gaps are capped and labelled (e.g. "678 years pass"). `"even"` spaces them evenly. |
+| `pixelsPerYear` | With `"time"` spacing, how much space one year takes. Defaults to `6`. |
+| `months` | A custom calendar, e.g. `[{ "name": "Frostfall", "days": 30 }, ...]`. Defaults to the 12 standard months. Birthdays use their `MM` as the month number. |
+| `categories` | Your own list of `{ "id", "label", "icon", "color" }`. Defaults to History, Conflict, Campaign, and Discovery. A `birth` category is added for births automatically. |
+
+Page text comes from `text.timeline` (`eyebrow`, `title`, `description`).
+
+### How birthdays and the timeline connect
+
+A character with `"birthday": "1196-09-02"` appears on the Calendar every 2 September (month and day only) **and** as "Sample NPC is born" on 2 September 1196 on the Timeline. The birth card links to the character's profile, and the profile's birthday row has a **View on timeline** button.
+
+### Adding events from the page
+
+When the site is opened from your own computer (for example VS Code's Live Server at `http://127.0.0.1:5500`), the Timeline page shows **+ Add event**, **Edit** and **Export**. They are hidden on the deployed website, and drafts are ignored there.
+
+Events you add are saved as *drafts* in your browser only. To publish them, click **Export**, copy or download the result, replace `data/timeline.json` with it, and commit. Birth events are generated from character birthdays and are never written to that file. Once the file is published you can **Clear drafts** from the Export window.

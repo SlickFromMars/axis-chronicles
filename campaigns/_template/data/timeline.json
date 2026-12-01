@@ -1,0 +1,42 @@
+[
+    {
+        "id": "founding-of-the-realm",
+        "title": "The Realm is Founded",
+        "year": 1000,
+        "month": 4,
+        "day": 1,
+        "category": "history",
+        "importance": "major",
+        "summary": "The first kingdom unites under a single banner.",
+        "description": "Replace this with a longer account of the event. Blank lines start a new paragraph.",
+        "locations": [
+            "sample-town"
+        ]
+    },
+    {
+        "id": "the-long-war",
+        "title": "The Long War",
+        "year": 1120,
+        "endYear": 1134,
+        "category": "conflict",
+        "summary": "Fourteen years of fighting reshape the borders.",
+        "description": "An event can span a period by setting endYear (and optionally endMonth and endDay)."
+    },
+    {
+        "id": "the-first-adventure-begins",
+        "title": "The Party Sets Out",
+        "year": 1220,
+        "month": 6,
+        "day": 10,
+        "category": "story",
+        "importance": "major",
+        "summary": "The campaign begins.",
+        "characters": [
+            "sample-hero",
+            "sample-npc"
+        ],
+        "quests": [
+            "sample-main-quest"
+        ]
+    }
+]

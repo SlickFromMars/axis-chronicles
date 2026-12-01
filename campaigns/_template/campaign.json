@@ -34,6 +34,12 @@
             "icon": "□"
         },
         {
+            "id": "timeline",
+            "enabled": false,
+            "label": "Timeline",
+            "icon": "⧖"
+        },
+        {
             "id": "music",
             "enabled": true,
             "label": "Music",
@@ -70,7 +76,8 @@
         "locations": "data/locations.json",
         "sessions": "data/sessions.json",
         "music": "data/music.json",
-        "calendar": "data/sessions.ics"
+        "calendar": "data/sessions.ics",
+        "timeline": "data/timeline.json"
     },
     "assets": {
         "map": "assets/map/map.webp",
@@ -134,6 +141,11 @@
             "eyebrow": "SESSION SCHEDULE",
             "description": "Keep track of upcoming adventures and sessions."
         },
+        "timeline": {
+            "eyebrow": "THE HISTORY OF THE WORLD",
+            "title": "Timeline",
+            "description": "The ages, turning points, and births that shaped this world."
+        },
         "music": {
             "eyebrow": "THE SOUND OF YOUR WORLD"
         }
@@ -196,10 +208,15 @@
     "map": {
         "coordinatePickerEnabled": true
     },
+    "timeline": {
+        "yearPrefix": "",
+        "yearSuffix": "",
+        "currentYear": 1220,
+        "showBirths": true
+    },
     "birthdays": {
         "enabled": false,
         "label": "Birthday",
-        "icon": "✦",
-        "showAge": true
+        "icon": "✦"
     }
 }

@@ -13,7 +13,7 @@
         "notes": [
             "Carries a raw, volatile crystal within his chest."
         ],
-        "birthday": "06-21"
+        "birthday": "411-06-21"
     },
     {
         "id": "balthrum",
@@ -27,7 +27,7 @@
         "quote": "If there's one thing I can't stand, its unjustified racism.",
         "updateVersion": 2,
         "notes": [],
-        "birthday": "04-11"
+        "birthday": "212-04-11"
     },
     {
         "id": "mari",
@@ -42,7 +42,8 @@
         "updateVersion": 1,
         "notes": [
             "Known member of the Thieves' Guild, based out of the Amber Coast."
-        ]
+        ],
+        "birthday": "411-01-06"
     },
     {
         "id": "caedes",
@@ -56,7 +57,7 @@
         "quote": null,
         "updateVersion": 1,
         "notes": [],
-        "birthday": "05-05"
+        "birthday": "395-05-05"
     },
     {
         "id": "vera",
@@ -100,7 +101,7 @@
         "quote": null,
         "updateVersion": 2,
         "notes": [],
-        "birthday": "08-26"
+        "birthday": "412-08-26"
     },
     {
         "id": "maria",
@@ -128,7 +129,7 @@
         "quote": null,
         "updateVersion": 2,
         "notes": [],
-        "birthday": "04-04"
+        "birthday": "410-04-04"
     },
     {
         "id": "ashton",

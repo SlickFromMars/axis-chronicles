@@ -70,19 +70,23 @@ def check_location_references():
 
 
 def parse_birthday(value):
-    """Return True if value is a real MM-DD or YYYY-MM-DD date."""
+    """Return True if value is a usable MM-DD or YYYY-MM-DD birthday.
+
+    The year is a fictional year from the campaign world (it may be 0 or
+    negative), so it is never checked against the real calendar. February 29
+    is always accepted.
+    """
     if not isinstance(value, str):
         return False
 
-    match = re.fullmatch(r"(?:(\d{4})-)?(\d{1,2})-(\d{1,2})", value.strip())
+    match = re.fullmatch(r"(?:(-?\d{1,6})-)?(\d{1,2})-(\d{1,2})", value.strip())
     if not match:
         return False
 
-    year = int(match.group(1)) if match.group(1) else 2000  # 2000 is a leap year
     month, day = int(match.group(2)), int(match.group(3))
 
     try:
-        date(year, month, day)
+        date(2000, month, day)  # 2000 is a leap year
     except ValueError:
         return False
     return True
@@ -101,11 +105,88 @@ def check_birthdays():
                 warnings += 1
                 print(
                     f"WARNING: {characters_file} - {item.get('id', '?')}: "
-                    f"birthday '{item['birthday']}' is not a valid MM-DD or YYYY-MM-DD date"
+                    f"birthday '{item['birthday']}' is not a valid MM-DD or YYYY-MM-DD date (the year is a fictional timeline year)"
                 )
 
     if warnings:
         print(f"{warnings} birthday warning(s). These do not fail validation.")
+
+
+def check_timelines():
+    """Warn (never fail) about timeline events the page will skip or can't link."""
+    warnings = 0
+
+    for timeline_file in sorted(CAMPAIGNS_DIR.glob("*/data/timeline.json")):
+        campaign_dir = timeline_file.parent.parent
+        data_dir = timeline_file.parent
+
+        try:
+            with (campaign_dir / "campaign.json").open("r", encoding="utf-8") as handle:
+                campaign = json.load(handle)
+        except Exception:
+            campaign = {}
+
+        months = (campaign.get("timeline") or {}).get("months")
+        if isinstance(months, list) and months and all(
+            isinstance(item, dict) and isinstance(item.get("days"), int) and item["days"] > 0
+            for item in months
+        ):
+            days_in_month = [item["days"] for item in months]
+        else:
+            days_in_month = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+        events = load_list(timeline_file)
+        ids = {
+            "characters": {str(i.get("id", "")).lower() for i in load_list(data_dir / "characters.json") if isinstance(i, dict)},
+            "locations": {str(i.get("id", "")).lower() for i in load_list(data_dir / "locations.json") if isinstance(i, dict)},
+            "quests": {str(i.get("id", "")).lower() for i in load_list(data_dir / "quests.json") if isinstance(i, dict)},
+        }
+        seen = set()
+
+        def warn(event, message):
+            nonlocal warnings
+            warnings += 1
+            print(f"WARNING: {timeline_file} - {event.get('id') or event.get('title') or '?'}: {message}")
+
+        for event in events:
+            if not isinstance(event, dict):
+                warnings += 1
+                print(f"WARNING: {timeline_file} - an entry is not an object")
+                continue
+
+            if not str(event.get("title", "")).strip():
+                warn(event, "needs a title")
+            if not isinstance(event.get("year"), int) or isinstance(event.get("year"), bool):
+                warn(event, "year should be a whole number")
+
+            event_id = str(event.get("id", "")).lower()
+            if event_id:
+                if event_id in seen:
+                    warn(event, "duplicate id")
+                seen.add(event_id)
+
+            for prefix, month_key, day_key in (("", "month", "day"), ("end ", "endMonth", "endDay")):
+                month, day = event.get(month_key), event.get(day_key)
+                if month is not None:
+                    if not isinstance(month, int) or not 1 <= month <= len(days_in_month):
+                        warn(event, f"{prefix}month should be 1-{len(days_in_month)}")
+                    elif day is not None and (not isinstance(day, int) or not 1 <= day <= days_in_month[month - 1]):
+                        warn(event, f"{prefix}day {day} does not exist in month {month}")
+                elif day is not None:
+                    warn(event, f"{prefix}day needs a {prefix}month")
+
+            end_year = event.get("endYear")
+            if end_year is not None and isinstance(event.get("year"), int):
+                if not isinstance(end_year, int) or end_year < event["year"]:
+                    warn(event, "endYear should be a whole number that is not before year")
+
+            for key, known in ids.items():
+                for ref in event.get(key) or []:
+                    if str(ref).lower() not in known:
+                        warn(event, f"{key[:-1]} '{ref}' is not in {key}.json")
+
+    if warnings:
+        print(f"{warnings} timeline warning(s). These do not fail validation.")
 
 
 def main():
@@ -126,6 +207,7 @@ def main():
     print(f"Validated {len(files)} JSON files.")
     check_location_references()
     check_birthdays()
+    check_timelines()
 
 
 if __name__ == "__main__":
