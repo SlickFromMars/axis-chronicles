@@ -57,7 +57,6 @@ const DEFAULT_TIMELINE_CATEGORIES = [
     { id: "history", label: "History", icon: "❖", color: "var(--gold)" },
     { id: "conflict", label: "Conflict", icon: "⚔", color: "var(--failure)" },
     { id: "story", label: "Campaign", icon: "✦", color: "var(--gold-bright)" },
-    { id: "discovery", label: "Discovery", icon: "◈", color: "var(--success)" }
 ];
 
 const TIMELINE_BIRTH_CATEGORY = {

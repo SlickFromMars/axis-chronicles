@@ -67,5 +67,29 @@
         "quests": [
             "caedes"
         ]
+    },
+    {
+        "id": "the-adventure-begins-mx9bipir",
+        "title": "The Adventure Begins",
+        "year": 430,
+        "month": 9,
+        "day": 9,
+        "category": "story",
+        "summary": "Our heroes assembled for the first time, kicking off their adventure across Caelora.",
+        "characters": [
+            "quill",
+            "balthrum",
+            "mari",
+            "caedes",
+            "vera",
+            "jorovindr",
+            "oliver",
+            "maria",
+            "glim"
+        ],
+        "locations": [
+            "wigston",
+            "talisann"
+        ]
     }
 ]
