@@ -5,7 +5,7 @@
         "team": "shared",
         "type": "main",
         "status": "active",
-        "updateVersion": 5,
+        "updateVersion": 6,
         "description": "Var'Kennan's influence reaches deeper into Caeloran society. Find a way to liberate the people of Caelora.",
         "objectives": [
             {
@@ -18,10 +18,14 @@
             },
             {
                 "text": "Contact the Figure in hopes of finding a way to fight Var'Kennan.",
-                "completed": false
+                "completed": true
             },
             {
                 "text": "Feed fuel to the growing fire of unrest in the Highlands.",
+                "completed": false
+            },
+            {
+                "text": "Work with the professors at Veyl to learn more about artifacts previously used against Var'Kennan.",
                 "completed": false
             }
         ],
@@ -29,7 +33,8 @@
             "varkennan"
         ],
         "locations": [
-            "high-camorant"
+            "high-camorant",
+            "veyl"
         ],
         "developments": [
             {
