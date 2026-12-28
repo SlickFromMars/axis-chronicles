@@ -93,7 +93,7 @@
         "home": {
             "eyebrow": "A Story Played Out Long Ago",
             "title": "The Gojirin Library ",
-            "description": "A retelling of a story long ago."
+            "description": "A retelling of a story from long ago."
         },
         "quests": {
             "categories": {
@@ -115,7 +115,7 @@
             "page": {
                 "eyebrow": "THE PEOPLE OF GOJIRIN",
                 "title": "Characters",
-                "description": "Heroes, allies, enemies, and others caught in the events of Glory of the Gods."
+                "description": "Heroes, allies, enemies, and others caught up in the events of Glory of the Gods."
             },
             "players": {
                 "eyebrow": "X's CHOSEN",
