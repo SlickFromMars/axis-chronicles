@@ -472,5 +472,18 @@
         "quote": null,
         "updateVersion": 1,
         "notes": []
+    },
+    {
+        "id": "mauve",
+        "name": "Mauve",
+        "type": "friend",
+        "location": "Showa",
+        "race": "Water Genasi",
+        "class": "Monk",
+        "description": "The hearld of the Dragon.",
+        "status": "Active",
+        "quote": null,
+        "updateVersion": 1,
+        "notes": []
     }
 ]

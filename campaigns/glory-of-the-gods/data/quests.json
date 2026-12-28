@@ -5,11 +5,11 @@
         "team": "shared",
         "type": "main",
         "status": "active",
-        "updateVersion": 3,
+        "updateVersion": 4,
         "description": "The Dragon and Devil want to bring havoc onto the island, two groups must take each down before it's too late.",
         "objectives": [
             {
-                "text": "Work with the gods to make a plan to take down one of the gods.",
+                "text": "Work with the gods to make a plan to take down one of the two gods.",
                 "completed": false
             },
             {
@@ -27,6 +27,10 @@
         ],
         "locations": [],
         "developments": [
+            {
+                "session": "Team 1, Session 7: Thunderstruck",
+                "text": "Mauve, the hearld of the Dragon, had arrived to annouce that the Dragon's arrival was imminent. After he was taken down, the Dragon's castle had appeard coming towards the island."
+            },
             {
                 "session": "Team 2, Session 6: The Room Where It Happens",
                 "text": "Team 2 has gathered all their gods together, they plan to enclose the vault before the Devil escapes."
@@ -109,9 +113,13 @@
         "team": "one",
         "type": "companion",
         "status": "active",
-        "updateVersion": 3,
+        "updateVersion": 4,
         "description": "After escaping his death by the help of the Queen, Seldorl must now walk a new path from a past of hatred.",
         "objectives": [
+            {
+                "text": "Help Liora find her brother",
+                "completed": false
+            },
             {
                 "text": " Resist the urge of murder, find peace",
                 "completed": false
@@ -124,9 +132,14 @@
         "characters": [
             "seldorl",
             "mothra",
-            "zilvane"
+            "zilvane",
+            "liora"
         ],
         "developments": [
+            {
+                "session": "Team 1, Session 7: Thunderstruck",
+                "text": "Seldorl has met a young cleric of the Queen named Liora. She's on a journey looking for her brother but the fight against the Dragon has called her to play in the back line of the battle. Seldorl has agreed to help her in her quest once the Dragon is delt with."
+            },
             {
                 "session": "Team 1, Session 6: Come Together",
                 "text": "The Queen has fully introduced herself to you and has promised to help aid you on your journey away from brutal anger"
