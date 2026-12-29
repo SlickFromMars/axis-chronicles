@@ -476,7 +476,7 @@
     {
         "id": "mauve",
         "name": "Mauve",
-        "type": "friend",
+        "type": "foe",
         "location": "Showa",
         "race": "Water Genasi",
         "class": "Monk",
