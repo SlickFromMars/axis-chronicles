@@ -34,5 +34,14 @@
         "team": "one",
         "chapter": 6,
         "title": "Team 1, Chapter 6 - Magic in You"
+    },
+    {
+        "id": "t1c6",
+        "date": "2026-12-22",
+        "time": "21:00",
+        "duration": 180,
+        "team": "one",
+        "chapter": 7,
+        "title": "Team 1, Chapter 7 - Listen Closely"
     }
 ]
